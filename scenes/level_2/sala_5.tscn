@@ -47,6 +47,26 @@ size = Vector2(28, 28)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5s3b1"]
 size = Vector2(28, 28)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpepa"]
+bg_color = Color(0.15, 0.15, 0.22, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.75, 0.75, 0.82, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nn478"]
+bg_color = Color(0.88, 0.18, 0.22, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rndwf"]
+bg_color = Color(0.15, 0.58, 0.92, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_x7rkg"]
+font_size = 18
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 2
+
 [node name="Cena2D" type="Node2D" unique_id=236744926]
 
 [node name="fundo" type="TileMapLayer" parent="." unique_id=312799379]
@@ -261,3 +281,215 @@ texture = ExtResource("15_evxd0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyRanged4" unique_id=1083960099]
 shape = SubResource("RectangleShape2D_5s3b1")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=445831376]
+
+[node name="FundoFoto" type="ColorRect" parent="HUD" unique_id=35400018]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 84.0
+offset_bottom = 84.0
+color = Color(0.12, 0.14, 0.22, 0.95)
+
+[node name="Foto" type="TextureRect" parent="HUD" unique_id=847835206]
+offset_left = 22.0
+offset_top = 22.0
+offset_right = 78.0
+offset_bottom = 78.0
+texture = ExtResource("6_knf52")
+stretch_mode = 5
+
+[node name="BarraHP" type="ProgressBar" parent="HUD" unique_id=260499527]
+offset_left = 92.0
+offset_top = 16.0
+offset_right = 272.0
+offset_bottom = 40.0
+theme_override_styles/background = SubResource("StyleBoxFlat_cpepa")
+theme_override_styles/fill = SubResource("StyleBoxFlat_nn478")
+max_value = 6.0
+value = 6.0
+show_percentage = false
+
+[node name="TxtHP" type="Label" parent="HUD" unique_id=289428954]
+offset_left = 92.0
+offset_top = 16.0
+offset_right = 272.0
+offset_bottom = 40.0
+text = "6/6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BarraATP" type="ProgressBar" parent="HUD" unique_id=2147452705]
+offset_left = 92.0
+offset_top = 46.0
+offset_right = 272.0
+offset_bottom = 70.0
+theme_override_styles/background = SubResource("StyleBoxFlat_cpepa")
+theme_override_styles/fill = SubResource("StyleBoxFlat_rndwf")
+max_value = 30.0
+value = 30.0
+show_percentage = false
+
+[node name="TxtATP" type="Label" parent="HUD" unique_id=567470866]
+offset_left = 92.0
+offset_top = 46.0
+offset_right = 272.0
+offset_bottom = 70.0
+text = "30/30"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TxtNivel" type="Label" parent="HUD" unique_id=273359170]
+offset_left = 16.0
+offset_top = 86.0
+offset_right = 180.0
+offset_bottom = 110.0
+text = "LEVEL: 2   SALA: 4/4"
+
+[node name="TxtPontos" type="Label" parent="HUD" unique_id=2124139810]
+offset_left = 190.0
+offset_top = 86.0
+offset_right = 310.0
+offset_bottom = 110.0
+text = "SCORE: 0"
+
+[node name="Slot1" type="ColorRect" parent="HUD" unique_id=1280275647]
+clip_contents = true
+offset_left = 16.0
+offset_top = 114.0
+offset_right = 48.0
+offset_bottom = 146.0
+color = Color(0.14, 0.14, 0.2, 0.9)
+
+[node name="Icone" type="TextureRect" parent="HUD/Slot1" unique_id=1965792500]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 30.0
+offset_bottom = 30.0
+texture = ExtResource("13_uwey2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot2" type="ColorRect" parent="HUD" unique_id=548539267]
+clip_contents = true
+offset_left = 54.0
+offset_top = 114.0
+offset_right = 86.0
+offset_bottom = 146.0
+color = Color(0.14, 0.14, 0.2, 0.9)
+
+[node name="Icone" type="TextureRect" parent="HUD/Slot2" unique_id=438619088]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 30.0
+offset_bottom = 30.0
+texture = ExtResource("15_evxd0")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Slot3" type="ColorRect" parent="HUD" unique_id=158832059]
+clip_contents = true
+offset_left = 92.0
+offset_top = 114.0
+offset_right = 124.0
+offset_bottom = 146.0
+color = Color(0.14, 0.14, 0.2, 0.9)
+
+[node name="Icone" type="TextureRect" parent="HUD/Slot3" unique_id=731408249]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 30.0
+offset_bottom = 30.0
+texture = ExtResource("8_nn478")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TxtObjetivo" type="Label" parent="HUD" unique_id=2016119353]
+modulate = Color(1, 0.85, 0.35, 1)
+offset_left = 38.0
+offset_top = 150.0
+offset_right = 282.0
+offset_bottom = 174.0
+text = "INIMIGOS: 18"
+
+[node name="TxtDica" type="Label" parent="HUD" unique_id=1292364699]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -442.0
+offset_top = -32.0
+offset_right = 442.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 6
+text = "[WASD] Mover | [Clique/Espaco] 3 Tiros | [E/RMB] Dash | [P] Pausa | [R] Reiniciar"
+label_settings = SubResource("LabelSettings_x7rkg")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="TxtAviso" type="Label" parent="HUD" unique_id=66224290]
+visible = false
+modulate = Color(0.35, 0.95, 1, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -55.0
+offset_right = 400.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="BtnPausa" type="Button" parent="HUD" unique_id=607009786]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -108.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 54.0
+grow_horizontal = 0
+focus_mode = 0
+text = "II PAUSA"
+
+[node name="BtnDash" type="Button" parent="HUD" unique_id=1506971120]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124.0
+offset_top = -84.0
+offset_right = -20.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+focus_mode = 0
+text = "DASH"
+
+[node name="BtnReiniciar" type="Button" parent="HUD" unique_id=616291393]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = 64.0
+offset_right = 90.0
+offset_bottom = 112.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 0
+text = "JOGAR NOVAMENTE"
