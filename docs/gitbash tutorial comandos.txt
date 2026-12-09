@@ -68,19 +68,19 @@ Para criar ou crud branchs:
 
 
 Para iniciar uma aplicação nextJS tipescript.
-    -   npm install
-    -   npm run dev
-    - 
+	-   npm install
+	-   npm run dev
+	- 
 
 Pra usar o docker nas coisas:
-    -  docker-compose
-    -  docker build  
+	-  docker-compose
+	-  docker build  
 
 Pra mandar o commit direto pra Issue:
-    -  git add .
-    -  git commit -am " SUA_BRANCH  : TEXTO_DO_QUE_FEZ (ref #17)"
-    -  git push origin SUA_BRANCH
-    -  
+	-  git add .
+	-  git commit -am " SUA_BRANCH  : TEXTO_DO_QUE_FEZ (ref #17)"
+	-  git push origin SUA_BRANCH
+	-  
 
 
 (EXTRA) : git clone https://github.com/Guilherme-Saides-Serbai/projectAPI.git
@@ -90,5 +90,3 @@ Pra desfazer o seu git PULL, faça isso:
 
    - git reflog
    - git reset --hard HEAD@{1}
-
-

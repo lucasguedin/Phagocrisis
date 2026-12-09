@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://diw8344t22lr7"]
 
+[ext_resource type="Script" uid="uid://bttdxpakultoy" path="res://src/menu/pause_menu.gd" id="1_db733"]
 [ext_resource type="Texture2D" uid="uid://cinwgtelpr5he" path="res://sprites/fundo01.png" id="1_ksdmh"]
 [ext_resource type="FontFile" uid="uid://crih6jroifcky" path="res://fonts/MetalMania-Regular.ttf" id="2_iyy5s"]
 [ext_resource type="Texture2D" uid="uid://bp4adqliyrfvc" path="res://sprites/logo_utfpr.png" id="3_iysex"]
 [ext_resource type="Script" uid="uid://hy31p7fqf4pa" path="res://src/menu/exit_button.gd" id="4_db733"]
 [ext_resource type="AudioStream" uid="uid://dfl0stpfpf13o" path="res://audio/bgm/fundomenu.mp3" id="5_ey3xu"]
 [ext_resource type="Script" uid="uid://dmqr6teiqb4yw" path="res://src/menu/som/controlesom.gd" id="6_iyy5s"]
+[ext_resource type="Script" uid="uid://dyu0wxoxkt214" path="res://src/menu/play_button.gd" id="7_iysex"]
+[ext_resource type="Script" uid="uid://414bwwfsdm0e" path="res://src/menu/options_button.gd" id="8_ey3xu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10pbu"]
 bg_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
@@ -17,6 +20,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_db733")
 
 [node name="Fundo" type="TextureRect" parent="." unique_id=700997063]
 layout_mode = 1
@@ -29,20 +33,6 @@ texture = ExtResource("1_ksdmh")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="TitleLabel" type="Label" parent="." unique_id=539058918]
-layout_mode = 0
-offset_left = 268.0
-offset_top = 70.0
-offset_right = 1017.28955
-offset_bottom = 261.12766
-theme_override_colors/font_color = Color(0.8901961, 0.85490197, 0.7882353, 1)
-theme_override_colors/font_outline_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
-theme_override_constants/outline_size = 13
-theme_override_fonts/font = ExtResource("2_iyy5s")
-theme_override_font_sizes/font_size = 140
-text = "Phagocrisis"
-horizontal_alignment = 1
-
 [node name="LogoUTFPR" type="TextureRect" parent="." unique_id=849186355]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
@@ -51,27 +41,13 @@ anchor_left = 0.24800001
 anchor_top = 0.582
 anchor_right = 0.24800001
 anchor_bottom = 0.582
-offset_left = 732.56
-offset_top = 147.95999
-offset_right = 881.56
-offset_bottom = 248.95999
+offset_left = 637.56
+offset_top = -293.04
+offset_right = 786.56
+offset_bottom = -192.04001
 texture = ExtResource("3_iysex")
 expand_mode = 1
 stretch_mode = 5
-
-[node name="ExitButton" type="Button" parent="." unique_id=2090689646]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(300, 50)
-layout_mode = 0
-offset_left = 490.0
-offset_top = 549.0
-offset_right = 790.0
-offset_bottom = 599.0
-size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 21
-theme_override_styles/normal = SubResource("StyleBoxFlat_10pbu")
-text = "VOLTAR NO MENU"
-script = ExtResource("4_db733")
 
 [node name="VirtualJoystick" type="VirtualJoystick" parent="." unique_id=1286260549]
 layout_mode = 0
@@ -87,18 +63,18 @@ parameters/looping = true
 
 [node name="HSlider" type="HSlider" parent="." unique_id=2127906730]
 layout_mode = 0
-offset_left = 422.0
-offset_top = 460.0
-offset_right = 839.0
-offset_bottom = 519.0
+offset_left = 710.0
+offset_top = 480.0
+offset_right = 1127.0
+offset_bottom = 539.0
 script = ExtResource("6_iyy5s")
 
 [node name="VolumeLabel" type="Label" parent="." unique_id=1945681031]
 layout_mode = 0
-offset_left = 473.0
-offset_top = 432.0
-offset_right = 795.0
-offset_bottom = 488.0
+offset_left = 745.0
+offset_top = 425.0
+offset_right = 1067.0
+offset_bottom = 481.0
 theme_override_colors/font_color = Color(0.8901961, 0.85490197, 0.7882353, 1)
 theme_override_colors/font_outline_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
 theme_override_constants/outline_size = 13
@@ -109,24 +85,24 @@ horizontal_alignment = 1
 
 [node name="CelularLabel" type="Label" parent="." unique_id=1622898360]
 layout_mode = 0
-offset_left = 426.0
-offset_top = 272.0
-offset_right = 748.0
-offset_bottom = 328.0
+offset_left = 754.0
+offset_top = 274.0
+offset_right = 1076.0
+offset_bottom = 330.0
 theme_override_colors/font_color = Color(0.8901961, 0.85490197, 0.7882353, 1)
 theme_override_colors/font_outline_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
 theme_override_constants/outline_size = 13
 theme_override_fonts/font = ExtResource("2_iyy5s")
 theme_override_font_sizes/font_size = 34
-text = "SUPORTE CELULAR:"
+text = "Ativação Touch:"
 horizontal_alignment = 1
 
 [node name="CheckButton" type="CheckButton" parent="." unique_id=1467153442]
 layout_mode = 0
-offset_left = 516.0
-offset_top = 291.0
-offset_right = 680.0
-offset_bottom = 400.0
+offset_left = 818.0
+offset_top = 317.0
+offset_right = 996.0
+offset_bottom = 426.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_iyy5s")
@@ -135,3 +111,70 @@ theme_override_colors/button_checked_color = Color(1, 0.7294118, 0.4862745, 1)
 text = "Desligado"
 alignment = 1
 icon_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1565123530]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 134.0
+offset_top = 64.0
+offset_right = -499.84497
+offset_bottom = -212.37482
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=314186945]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=539058918]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8901961, 0.85490197, 0.7882353, 1)
+theme_override_colors/font_outline_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("2_iyy5s")
+theme_override_font_sizes/font_size = 140
+text = "Phagocrisis"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1380636392]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_10pbu")
+text = "Jogar"
+script = ExtResource("7_iysex")
+game_scene_path = "res://scenes/sala_1.tscn"
+
+[node name="ContinueButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1374844231]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_10pbu")
+text = "Continuar"
+
+[node name="OptionsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1066803554]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_10pbu")
+text = "Opções"
+script = ExtResource("8_ey3xu")
+
+[node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=218849444]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_10pbu")
+text = "Sair"
+script = ExtResource("4_db733")
