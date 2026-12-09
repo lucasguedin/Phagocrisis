@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://c9k3w8p2n5x7m"]
+[gd_scene format=4 uid="uid://dak3w8p2n5x7m"]
 
 [ext_resource type="Script" uid="uid://dosvvbh2d1rfg" path="res://src/Player.gd" id="1_3qlfd"]
 [ext_resource type="PackedScene" uid="uid://bxpu83qo5c2fj" path="res://scenes/main_menu.tscn" id="2_lvmly"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://b082rvowleyqg" path="res://src/enemy/Enemy1.gd" id="13_x3b9q"]
 [ext_resource type="Script" uid="uid://bjkvug1xv78j0" path="res://src/enemy/Enemy2.gd" id="14_n6w1r"]
 [ext_resource type="Script" uid="uid://dbecwci1vewox" path="res://src/enemy/Enemy3.gd" id="15_z8p2m"]
+[ext_resource type="AudioStream" uid="uid://c3skayqgi0at1" path="res://audio/bgm/gamebgmusic.mp3" id="17_7nadt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_snm3m"]
 texture = ExtResource("3_snm3m")
@@ -359,3 +360,8 @@ grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 0
 text = "JOGAR NOVAMENTE"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=218830655]
+stream = ExtResource("17_7nadt")
+autoplay = true
+parameters/looping = true

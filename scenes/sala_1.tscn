@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://cpsropeiji0ou" path="res://sprites/spawner_melee.png" id="8_w5n1t"]
 [ext_resource type="Script" uid="uid://rvj6fqe6e6jl" path="res://src/PortalSpawner.gd" id="9_j7m4k"]
 [ext_resource type="Script" uid="uid://b082rvowleyqg" path="res://src/enemy/Enemy1.gd" id="10_x3b9q"]
+[ext_resource type="AudioStream" uid="uid://c3skayqgi0at1" path="res://audio/bgm/gamebgmusic.mp3" id="12_bpu6e"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_snm3m"]
 texture = ExtResource("3_snm3m")
@@ -351,3 +352,8 @@ grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 0
 text = "JOGAR NOVAMENTE"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1427112604]
+stream = ExtResource("12_bpu6e")
+autoplay = true
+parameters/looping = true

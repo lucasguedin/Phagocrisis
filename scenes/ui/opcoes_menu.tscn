@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://diw8344t22lr7"]
+
+[ext_resource type="Texture2D" uid="uid://cinwgtelpr5he" path="res://sprites/fundo01.png" id="1_ksdmh"]
+[ext_resource type="FontFile" uid="uid://crih6jroifcky" path="res://fonts/MetalMania-Regular.ttf" id="2_iyy5s"]
+[ext_resource type="Texture2D" uid="uid://bp4adqliyrfvc" path="res://sprites/logo_utfpr.png" id="3_iysex"]
+[ext_resource type="Script" uid="uid://hy31p7fqf4pa" path="res://src/menu/exit_button.gd" id="4_db733"]
+[ext_resource type="AudioStream" uid="uid://dfl0stpfpf13o" path="res://audio/bgm/fundomenu.mp3" id="5_ey3xu"]
+[ext_resource type="Script" uid="uid://dmqr6teiqb4yw" path="res://src/menu/som/controlesom.gd" id="6_iyy5s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10pbu"]
+bg_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
+
+[node name="OpcoesMenu" type="Control" unique_id=639262847]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=700997063]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ksdmh")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="TitleLabel" type="Label" parent="." unique_id=539058918]
+layout_mode = 0
+offset_left = 268.0
+offset_top = 70.0
+offset_right = 1017.28955
+offset_bottom = 261.12766
+theme_override_colors/font_color = Color(0.8901961, 0.85490197, 0.7882353, 1)
+theme_override_colors/font_outline_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("2_iyy5s")
+theme_override_font_sizes/font_size = 140
+text = "Phagocrisis"
+horizontal_alignment = 1
+
+[node name="LogoUTFPR" type="TextureRect" parent="." unique_id=849186355]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.24800001
+anchor_top = 0.582
+anchor_right = 0.24800001
+anchor_bottom = 0.582
+offset_left = 732.56
+offset_top = 147.95999
+offset_right = 881.56
+offset_bottom = 248.95999
+texture = ExtResource("3_iysex")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ExitButton" type="Button" parent="." unique_id=2090689646]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 0
+offset_left = 490.0
+offset_top = 549.0
+offset_right = 790.0
+offset_bottom = 599.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_10pbu")
+text = "VOLTAR NO MENU"
+script = ExtResource("4_db733")
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="." unique_id=1286260549]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 587.0
+offset_right = 139.0
+offset_bottom = 696.0
+
+[node name="MusicaFundo" type="AudioStreamPlayer" parent="." unique_id=572419415]
+stream = ExtResource("5_ey3xu")
+autoplay = true
+parameters/looping = true
+
+[node name="HSlider" type="HSlider" parent="." unique_id=2127906730]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 460.0
+offset_right = 839.0
+offset_bottom = 519.0
+script = ExtResource("6_iyy5s")
+
+[node name="VolumeLabel" type="Label" parent="." unique_id=1945681031]
+layout_mode = 0
+offset_left = 473.0
+offset_top = 432.0
+offset_right = 795.0
+offset_bottom = 488.0
+theme_override_colors/font_color = Color(0.8901961, 0.85490197, 0.7882353, 1)
+theme_override_colors/font_outline_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("2_iyy5s")
+theme_override_font_sizes/font_size = 34
+text = "CONTROLAR VOLUME :"
+horizontal_alignment = 1
+
+[node name="CelularLabel" type="Label" parent="." unique_id=1622898360]
+layout_mode = 0
+offset_left = 426.0
+offset_top = 272.0
+offset_right = 748.0
+offset_bottom = 328.0
+theme_override_colors/font_color = Color(0.8901961, 0.85490197, 0.7882353, 1)
+theme_override_colors/font_outline_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
+theme_override_constants/outline_size = 13
+theme_override_fonts/font = ExtResource("2_iyy5s")
+theme_override_font_sizes/font_size = 34
+text = "SUPORTE CELULAR:"
+horizontal_alignment = 1
+
+[node name="CheckButton" type="CheckButton" parent="." unique_id=1467153442]
+layout_mode = 0
+offset_left = 516.0
+offset_top = 291.0
+offset_right = 680.0
+offset_bottom = 400.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_iyy5s")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/button_checked_color = Color(1, 0.7294118, 0.4862745, 1)
+text = "Desligado"
+alignment = 1
+icon_alignment = 1

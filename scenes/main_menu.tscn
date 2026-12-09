@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://cinwgtelpr5he" path="res://sprites/fundo01.png" id="2_rtw2f"]
 [ext_resource type="FontFile" uid="uid://crih6jroifcky" path="res://fonts/MetalMania-Regular.ttf" id="3_oa1go"]
 [ext_resource type="Script" uid="uid://hy31p7fqf4pa" path="res://src/menu/exit_button.gd" id="3_wu84c"]
+[ext_resource type="Script" uid="uid://414bwwfsdm0e" path="res://src/menu/options_button.gd" id="5_tbmy8"]
+[ext_resource type="AudioStream" uid="uid://dfl0stpfpf13o" path="res://audio/bgm/fundomenu.mp3" id="7_oa1go"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g65wl"]
 bg_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
@@ -80,6 +82,7 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_g65wl")
 text = "Opções"
+script = ExtResource("5_tbmy8")
 
 [node name="ExitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1769525891]
 unique_name_in_owner = true
@@ -101,3 +104,8 @@ offset_bottom = 137.0
 texture = ExtResource("1_l6cm7")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="MusicaFundo" type="AudioStreamPlayer" parent="." unique_id=1777900614]
+stream = ExtResource("7_oa1go")
+autoplay = true
+parameters/looping = true
