@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://b4y6t2m9v7q3r"]
+[gd_scene format=4 uid="uid://sh8u7e6xf2wt"]
 
 [ext_resource type="Script" uid="uid://dosvvbh2d1rfg" path="res://src/Player.gd" id="1_3qlfd"]
 [ext_resource type="PackedScene" uid="uid://bxpu83qo5c2fj" path="res://scenes/main_menu.tscn" id="2_lvmly"]
@@ -86,7 +86,7 @@ position = Vector2(18, 2)
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("5_k9m2w")
 
-[node name="TreasureChest" type="Sprite2D" parent="." groups=["treasure"] unique_id=1639284750]
+[node name="TreasureChest" type="Sprite2D" parent="." unique_id=1639284750 groups=["treasure"]]
 position = Vector2(640, 350)
 scale = Vector2(1.9, 1.9)
 texture = ExtResource("7_c8k2p")
@@ -253,7 +253,8 @@ offset_bottom = 55.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 28
-text = "SALA DO TESOURO!\nPegue o bau no centro para liberar a porta!"
+text = "SALA DO TESOURO!
+Pegue o bau no centro para liberar a porta!"
 horizontal_alignment = 1
 
 [node name="BtnPausa" type="Button" parent="HUD" unique_id=1592837461]

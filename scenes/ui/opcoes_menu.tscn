@@ -147,7 +147,7 @@ theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_10pbu")
 text = "Jogar"
 script = ExtResource("7_iysex")
-game_scene_path = "res://scenes/sala_1.tscn"
+game_scene_path = "res://scenes/level_1/sala_1.tscn"
 
 [node name="ContinueButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1374844231]
 unique_name_in_owner = true

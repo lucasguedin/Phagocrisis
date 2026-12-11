@@ -8,6 +8,10 @@ const TEX_MELEE = preload("res://sprites/virus_melee.png")
 const TEX_RANGED = preload("res://sprites/virus_ranged.png")
 const TEX_PORTAL_M = preload("res://sprites/spawner_melee.png")
 const TEX_PORTAL_R = preload("res://sprites/spawner_ranged.png")
+const TEX_CANCER_MELEE = preload("res://sprites/cancer_melee.png")
+const TEX_CANCER_RANGED = preload("res://sprites/cancer_ranged.png")
+const TEX_PORTAL_CANCER_M = preload("res://sprites/spawner_cancer_melee.png")
+const TEX_PORTAL_CANCER_R = preload("res://sprites/spawner_cancer_ranged.png")
 
 # 0 = ninho melee, 1 = ninho atirador
 @export var spawner_type: int = 0
@@ -21,10 +25,17 @@ var timer_spawn: float = 2.0
 var fase_pulso: float = 0.0
 var rng := RandomNumberGenerator.new()
 
+func _eh_nivel_cancer() -> bool:
+	var cena := get_tree().current_scene
+	return cena != null and cena.scene_file_path.contains("level_2")
+
 func _ready() -> void:
 	rng.randomize()
 	hp_portal = hp_maximo
-	texture = TEX_PORTAL_M if spawner_type == 0 else TEX_PORTAL_R
+	if _eh_nivel_cancer():
+		texture = TEX_PORTAL_CANCER_M if spawner_type == 0 else TEX_PORTAL_CANCER_R
+	else:
+		texture = TEX_PORTAL_M if spawner_type == 0 else TEX_PORTAL_R
 	add_to_group("spawners")
 	GameState.call_deferred("atualizar_contagem", get_tree())
 	queue_redraw()
@@ -98,12 +109,13 @@ func _criar_inimigo():
 	var img = Sprite2D.new()
 	img.name = "Fann"
 
+	var eh_cancer := _eh_nivel_cancer()
 	if spawner_type == 0:
 		novo.set_script(InimigoMelee)
-		img.texture = TEX_MELEE
+		img.texture = TEX_CANCER_MELEE if eh_cancer else TEX_MELEE
 	else:
 		novo.set_script(InimigoAtirador)
-		img.texture = TEX_RANGED
+		img.texture = TEX_CANCER_RANGED if eh_cancer else TEX_RANGED
 
 	novo.add_child(img)
 	var col = CollisionShape2D.new()

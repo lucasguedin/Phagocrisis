@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://d1n7r5w3p8x4k"]
+[gd_scene format=4 uid="uid://7og8jmasv5jj"]
 
 [ext_resource type="Script" uid="uid://dosvvbh2d1rfg" path="res://src/Player.gd" id="1_3qlfd"]
 [ext_resource type="PackedScene" uid="uid://bxpu83qo5c2fj" path="res://scenes/main_menu.tscn" id="2_lvmly"]

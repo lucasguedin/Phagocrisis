@@ -8,13 +8,13 @@
 [ext_resource type="Texture2D" uid="uid://dts0u5akkoorx" path="res://sprites/prota.png" id="6_bfoot"]
 [ext_resource type="Texture2D" uid="uid://c8hs8bbyj3krh" path="res://sprites/cann.png" id="7_7s2qu"]
 [ext_resource type="Texture2D" uid="uid://cyh6osht86j4g" path="res://sprites/chest_treasure.png" id="8_naunm"]
-[ext_resource type="Texture2D" uid="uid://u0orlpq6mdec" path="res://sprites/spawner_ranged.png" id="8_tqmic"]
+[ext_resource type="Texture2D" path="res://sprites/spawner_cancer_ranged.png" id="8_tqmic"]
 [ext_resource type="Script" uid="uid://rvj6fqe6e6jl" path="res://src/PortalSpawner.gd" id="9_wy3ht"]
-[ext_resource type="Texture2D" uid="uid://cpsropeiji0ou" path="res://sprites/spawner_melee.png" id="11_7s2qu"]
+[ext_resource type="Texture2D" path="res://sprites/spawner_cancer_melee.png" id="11_7s2qu"]
 [ext_resource type="Script" uid="uid://b082rvowleyqg" path="res://src/enemy/Enemy1.gd" id="12_tqmic"]
-[ext_resource type="Texture2D" uid="uid://c27lxtjm4hsyf" path="res://sprites/virus_melee.png" id="13_wy3ht"]
+[ext_resource type="Texture2D" path="res://sprites/cancer_melee.png" id="13_wy3ht"]
 [ext_resource type="Script" uid="uid://bjkvug1xv78j0" path="res://src/enemy/Enemy2.gd" id="14_vjc3r"]
-[ext_resource type="Texture2D" uid="uid://c3t17402md8e" path="res://sprites/virus_ranged.png" id="15_on32m"]
+[ext_resource type="Texture2D" path="res://sprites/cancer_ranged.png" id="15_on32m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_snm3m"]
 texture = ExtResource("1_3rlmy")
@@ -88,7 +88,9 @@ texture = ExtResource("3_f7xi7")
 position = Vector2(632, 619)
 script = ExtResource("4_svjb6")
 pause_menu_scene = ExtResource("5_bwyt1")
-proxima_sala = "res://scenes/sala_2.tscn"
+numero_nivel = 2
+numero_sala = 4
+proxima_sala = "res://scenes/level_2/sala_5.tscn"
 
 [node name="Player" type="Sprite2D" parent="Player" unique_id=685005020]
 scale = Vector2(1.6, 1.6)

@@ -11,8 +11,11 @@ signal receptors_changed(count: int)
 signal temporary_buff_updated(buff_type: StringName, time_left: float)
 signal mitotic_adaptation_unlocked(adaptation_id: StringName)
 
+const SAVE_PROGRESS_PATH := "user://progresso_niveis.cfg"
+
 var current_state: MatchState = MatchState.MAIN_MENU
 var current_level: int = 1
+var nivel_max_desbloqueado: int = 1
 var biomass_score: int = 0
 var molecular_receptors: int = 0
 var run_elapsed_time: float = 0.0
@@ -42,6 +45,34 @@ var dano_arma_player: int = 1
 var bichos_vivos: int = 0
 var portais_vivos: int = 0
 var bau_vivo: int = 0
+
+func _ready() -> void:
+	carregar_progresso()
+
+func carregar_progresso() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SAVE_PROGRESS_PATH) == OK:
+		nivel_max_desbloqueado = maxi(1, int(cfg.get_value("progresso", "nivel_max", 1)))
+
+func salvar_progresso() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("progresso", "nivel_max", nivel_max_desbloqueado)
+	cfg.save(SAVE_PROGRESS_PATH)
+
+func desbloquear_nivel(num_nivel: int) -> void:
+	if num_nivel > nivel_max_desbloqueado:
+		nivel_max_desbloqueado = num_nivel
+		salvar_progresso()
+
+func iniciar_nivel(num_nivel: int) -> void:
+	resetar_run()
+	player_level = num_nivel
+	current_level = num_nivel
+	if num_nivel >= 2:
+		vida_max_player = 8
+		vida_atual_player = 8
+		dano_arma_player = 2
+	stats_updated.emit()
 
 func _process(delta: float) -> void:
 	if current_state == MatchState.IN_GAME and not get_tree().paused:

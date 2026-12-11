@@ -10,6 +10,7 @@ const TEX_PORTA_ABERTA = preload("res://sprites/door_open.png")
 @export var dash_distance: float = 96.0
 @export var game_size: Vector2 = Vector2(1280.0, 720.0)
 @export var pause_menu_scene: PackedScene
+@export var numero_nivel: int = 1
 @export var numero_sala: int = 1
 @export_file("*.tscn") var proxima_sala: String = ""
 
@@ -17,7 +18,8 @@ const TEX_PORTA_ABERTA = preload("res://sprites/door_open.png")
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var pivo_arma: Node2D = $WeaponPivot
 @onready var sprite_arma: Sprite2D = $WeaponPivot/Arma
-@onready var porta_norte: Sprite2D = $"../DoorPortal"
+@onready var porta_norte: Sprite2D = get_node_or_null("../DoorPortal") as Sprite2D
+@onready var porta_norte2: Sprite2D = get_node_or_null("../DoorPortal2") as Sprite2D
 @onready var bau_sala: Sprite2D = get_node_or_null("../TreasureChest") as Sprite2D
 @onready var camera_sala: Camera2D = get_node_or_null("../Camera2D") as Camera2D
 
@@ -37,6 +39,7 @@ const TEX_PORTA_ABERTA = preload("res://sprites/door_open.png")
 var ultima_direcao: Vector2 = Vector2.RIGHT
 var dir_mira: Vector2 = Vector2.RIGHT
 var dash_pendente: bool = false
+var usando_controle: bool = false
 
 var vida_max: int = 6
 var vida_atual: int = 6
@@ -64,12 +67,24 @@ var atirando_toque: bool = false
 func _ready() -> void:
 	add_to_group("player")
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	wall_min_slide_angle = 0.0
+	safe_margin = 0.15
 
-	# se voltar pra sala 1 zera os status da run
-	if numero_sala == 1:
+	# colisor circular evita enganchar nas quinas e emendas dos tiles de parede
+	if collision_shape != null:
+		collision_shape.position = Vector2.ZERO
+		var circ := CircleShape2D.new()
+		circ.radius = 10.5
+		collision_shape.shape = circ
+
+	# se voltar pro inicio do nivel 1 zera os status da run
+	if numero_nivel == 1 and numero_sala == 1:
 		GameState.resetar_run()
 
+	GameState.desbloquear_nivel(numero_nivel)
 	GameState.set_match_state(GameState.MatchState.IN_GAME)
+	GameState.player_level = numero_nivel
+	GameState.current_level = numero_nivel
 	GameState.sala_atual = numero_sala
 	vida_max = GameState.vida_max_player
 	vida_atual = GameState.vida_atual_player
@@ -107,11 +122,32 @@ func _ajustar_camera_responsiva() -> void:
 
 func _reiniciar_jogo() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/sala_1.tscn")
+	var caminho_nivel := "res://scenes/level_%d/sala_1.tscn" % numero_nivel
+	if ResourceLoader.exists(caminho_nivel):
+		GameState.iniciar_nivel(numero_nivel)
+		get_tree().change_scene_to_file(caminho_nivel)
+	else:
+		GameState.iniciar_nivel(1)
+		get_tree().change_scene_to_file("res://scenes/level_1/sala_1.tscn")
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"pause"):
+	if event is InputEventMouseMotion and event.relative.length() > 2.0:
+		usando_controle = false
+	elif event is InputEventMouseButton and event.pressed:
+		usando_controle = false
+	elif event is InputEventJoypadButton and event.pressed:
+		usando_controle = true
+	elif event is InputEventJoypadMotion and absf(event.axis_value) >= 0.25:
+		usando_controle = true
+
+	var fim_de_jogo := morto or (porta_aberta and proxima_sala.is_empty())
+	if fim_de_jogo and (event.is_action_pressed(&"interact") or event.is_action_pressed(&"ui_accept")):
+		_reiniciar_jogo()
+		return
+
+	if event.is_action_pressed(&"pause") and not event.is_echo():
+		get_viewport().set_input_as_handled()
 		abrir_menu_pausa()
 		return
 
@@ -120,6 +156,7 @@ func _input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventScreenTouch:
+		usando_controle = false
 		var larg_tela := get_viewport_rect().size.x
 		if event.pressed:
 			if event.position.x < larg_tela * 0.48 and dedo_mov_id == -1:
@@ -150,10 +187,10 @@ func _input(event: InputEvent) -> void:
 			_atualizar_mira_por_tela(event.position)
 		return
 
-	if event.is_action_pressed(&"dash"):
+	if event.is_action_pressed(&"dash") and not event.is_echo():
 		dash_pendente = true
 
-	if event.is_action_pressed(&"shoot") and recarga_tiro <= 0.0 and fila_tiros <= 0:
+	if event.is_action_pressed(&"shoot") and not event.is_echo() and recarga_tiro <= 0.0 and fila_tiros <= 0:
 		_iniciar_rajada()
 
 func _atualizar_mira_por_tela(pos_tela: Vector2) -> void:
@@ -209,13 +246,28 @@ func _physics_process(delta: float) -> void:
 	velocity = mov * speed
 	move_and_slide()
 
+	# ajuda a deslizar em quinas de corredores apertados sem travar
+	if mov != Vector2.ZERO and get_slide_collision_count() > 0 and get_real_velocity().length() < speed * 0.35:
+		var perp: Vector2 = Vector2(-mov.y, mov.x).normalized()
+		for sinal: float in [1.0, -1.0]:
+			var lado: Vector2 = perp * sinal
+			var teste_xform: Transform2D = global_transform.translated(lado * 6.0)
+			if not test_move(global_transform, lado * 6.0) and not test_move(teste_xform, mov * 6.0):
+				move_and_collide(lado * speed * 0.65 * delta)
+				break
+
 	# bau da sala 4 recupera vida e dobra o dano
 	if bau_sala != null and is_instance_valid(bau_sala):
 		if global_position.distance_to(bau_sala.global_position) <= 42.0:
 			_abrir_bau()
 
 	if porta_aberta and not proxima_sala.is_empty():
-		if global_position.distance_to(porta_norte.global_position) <= 50.0:
+		var tocou_porta := false
+		if porta_norte != null and global_position.distance_to(porta_norte.global_position) <= 50.0:
+			tocou_porta = true
+		elif porta_norte2 != null and global_position.distance_to(porta_norte2.global_position) <= 50.0:
+			tocou_porta = true
+		if tocou_porta:
 			GameState.vida_max_player = vida_max
 			GameState.vida_atual_player = vida_atual
 			GameState.atp_player = atp_atual
@@ -232,10 +284,11 @@ func _physics_process(delta: float) -> void:
 					take_damage(1, obj.global_position)
 					break
 
-	var manche := Input.get_vector(&"aim_left", &"aim_right", &"aim_up", &"aim_down")
-	if manche.length() >= 0.25:
+	var manche := Input.get_vector(&"aim_left", &"aim_right", &"aim_up", &"aim_down", 0.25)
+	if manche.length() > 0.0:
+		usando_controle = true
 		dir_mira = manche.normalized()
-	elif dedo_mira_id == -1 and dedo_mov_id == -1:
+	elif not usando_controle and dedo_mira_id == -1 and dedo_mov_id == -1:
 		var diff_mouse = get_global_mouse_position() - global_position
 		if diff_mouse.length() > 1.0:
 			dir_mira = diff_mouse.normalized()
@@ -313,17 +366,25 @@ func _tentar_dash() -> bool:
 	if collision_shape.shape == null:
 		return false
 
-	var passo_dash: Vector2 = ultima_direcao.normalized() * dash_distance
-	if _dash_fora_dos_limites(passo_dash):
+	var dir_dash := ultima_direcao.normalized()
+	if _dash_fora_dos_limites(dir_dash * dash_distance):
 		return false
-
-	if test_move(global_transform, passo_dash):
-		passo_dash *= 0.5
 
 	atp_atual -= 6.0
 	invencivel_timer = 0.25
 	recarga_dash = 0.35
-	move_and_collide(passo_dash)
+
+	# divide o dash em sub-passos curtos pra nunca atravessar ou prender em paredes finas
+	var passos := 12
+	var sub_passo := dir_dash * (dash_distance / float(passos))
+	for i in range(passos):
+		var col := move_and_collide(sub_passo)
+		if col != null:
+			var resto := col.get_remainder().slide(col.get_normal())
+			if resto.length() > 0.5:
+				move_and_collide(resto)
+			break
+
 	_atualizar_hud()
 	return true
 
@@ -379,21 +440,35 @@ func destravar_porta():
 		return
 	porta_aberta = true
 
-	if numero_sala < GameState.total_salas:
+	if not proxima_sala.is_empty():
 		GameState.set_match_state(GameState.MatchState.LEVEL_CLEAR)
-		porta_norte.texture = TEX_PORTA_ABERTA
-		porta_norte.modulate = Color(0.6, 1.4, 0.7, 1.0)
-		var nome_prox = "SALA %d/5" % (numero_sala + 1)
-		if numero_sala == 3:
-			nome_prox = "SALA DO TESOURO"
-		elif numero_sala == 4:
-			nome_prox = "SALA DO BOSS"
-		txt_aviso_centro.text = "SALA %d/5 LIMPA!\nEntre na porta acima para ir para a %s" % [numero_sala, nome_prox]
+		if porta_norte != null:
+			porta_norte.visible = true
+			porta_norte.texture = TEX_PORTA_ABERTA
+			porta_norte.modulate = Color(0.6, 1.4, 0.7, 1.0)
+		if porta_norte2 != null:
+			porta_norte2.visible = true
+			porta_norte2.texture = TEX_PORTA_ABERTA
+			porta_norte2.modulate = Color(0.6, 1.4, 0.7, 1.0)
+
+		if numero_sala >= GameState.total_salas:
+			GameState.desbloquear_nivel(numero_nivel + 1)
+			txt_aviso_centro.text = "NIVEL %d CONCLUIDO!\nEntre na porta acima para ir para o NIVEL %d" % [numero_nivel, numero_nivel + 1]
+		else:
+			var nome_prox = "SALA %d/5" % (numero_sala + 1)
+			if numero_nivel == 1 and numero_sala == 3:
+				nome_prox = "SALA DO TESOURO"
+			elif numero_sala == 4:
+				nome_prox = "SALA DO BOSS"
+			txt_aviso_centro.text = "SALA %d/5 LIMPA!\nEntre na porta acima para ir para a %s" % [numero_sala, nome_prox]
 		txt_aviso_centro.modulate = Color(0.35, 1.0, 0.45)
 		txt_aviso_centro.visible = true
 	else:
 		GameState.set_match_state(GameState.MatchState.VICTORY)
-		txt_aviso_centro.text = "BACTERIOFAGO DERROTADO! FASE CONCLUIDA!\nAperte [R] ou toque abaixo para jogar novamente"
+		if numero_nivel == 2:
+			txt_aviso_centro.text = "CÉLULAS MÃES SENTINELAS NEOPLÁSICAS DERROTADAS! NIVEL 2 CONCLUIDO!\nAperte [R] ou toque abaixo para jogar novamente"
+		else:
+			txt_aviso_centro.text = "BACTERIOFAGO DERROTADO! FASE CONCLUIDA!\nAperte [R] ou toque abaixo para jogar novamente"
 		txt_aviso_centro.modulate = Color(0.35, 1.0, 0.35)
 		txt_aviso_centro.visible = true
 		if btn_reiniciar != null:
@@ -404,9 +479,9 @@ func _atualizar_hud():
 	txt_hp.text = "%d/%d" % [vida_atual, vida_max]
 	barra_atp.value = atp_atual
 	txt_atp.text = "%d/%d" % [int(atp_atual), int(atp_max)]
-	txt_nivel.text = "LEVEL: %d   SALA: %d/%d" % [GameState.player_level, numero_sala, GameState.total_salas]
+	txt_nivel.text = "LEVEL: %d   SALA: %d/%d" % [numero_nivel, numero_sala, GameState.total_salas]
 	txt_pontos.text = "SCORE: %d" % GameState.score
-	if numero_sala == 4:
+	if bau_sala != null or GameState.bau_vivo > 0:
 		txt_objetivo.text = "TESOURO: %d" % GameState.bau_vivo
 	else:
 		txt_objetivo.text = "PORTAIS: %d   INIMIGOS: %d" % [GameState.portais_vivos, GameState.bichos_vivos]

@@ -7,11 +7,11 @@
 [ext_resource type="Texture2D" uid="uid://dts0u5akkoorx" path="res://sprites/prota.png" id="6_knf52"]
 [ext_resource type="Script" uid="uid://dbecwci1vewox" path="res://src/enemy/Enemy3.gd" id="7_cpepa"]
 [ext_resource type="Texture2D" uid="uid://c8hs8bbyj3krh" path="res://sprites/cann.png" id="7_y42sk"]
-[ext_resource type="Texture2D" uid="uid://bidddq6vvngv8" path="res://sprites/boss_bacteriofago.png" id="8_nn478"]
+[ext_resource type="Texture2D" path="res://sprites/boss_cancer.png" id="8_nn478"]
 [ext_resource type="Script" uid="uid://b082rvowleyqg" path="res://src/enemy/Enemy1.gd" id="12_k3jrq"]
-[ext_resource type="Texture2D" uid="uid://c27lxtjm4hsyf" path="res://sprites/virus_melee.png" id="13_uwey2"]
+[ext_resource type="Texture2D" path="res://sprites/cancer_melee.png" id="13_uwey2"]
 [ext_resource type="Script" uid="uid://bjkvug1xv78j0" path="res://src/enemy/Enemy2.gd" id="14_s3tgf"]
-[ext_resource type="Texture2D" uid="uid://c3t17402md8e" path="res://sprites/virus_ranged.png" id="15_evxd0"]
+[ext_resource type="Texture2D" path="res://sprites/cancer_ranged.png" id="15_evxd0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_snm3m"]
 texture = ExtResource("1_x7rkg")
@@ -83,7 +83,9 @@ tile_set = SubResource("TileSet_h4t55")
 position = Vector2(640, 641)
 script = ExtResource("4_t8ce4")
 pause_menu_scene = ExtResource("5_15b8r")
-proxima_sala = "res://scenes/sala_2.tscn"
+numero_nivel = 2
+numero_sala = 5
+proxima_sala = ""
 
 [node name="Player" type="Sprite2D" parent="Player" unique_id=685005020]
 scale = Vector2(1.6, 1.6)

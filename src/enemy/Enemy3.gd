@@ -2,7 +2,9 @@ extends "res://src/enemy/Enemy1.gd"
 
 const TiroBoss = preload("res://src/EnemyProjectile.gd")
 const TEX_BOSS = preload("res://sprites/boss_bacteriofago.png")
+const TEX_BOSS_CANCER = preload("res://sprites/boss_cancer.png")
 const TEX_TIRO = preload("res://sprites/virus_shot.png")
+const TEX_TIRO_CANCER = preload("res://sprites/cancer_shot.png")
 
 var espera_ataque: float = 1.6
 var num_ataque: int = 0
@@ -18,7 +20,9 @@ func _ready() -> void:
 	super._ready()
 	add_to_group("boss")
 	if sprite != null:
-		sprite.texture = TEX_BOSS
+		if sprite.texture == null:
+			var eh_n2 := get_tree().current_scene != null and get_tree().current_scene.scene_file_path.contains("level_2")
+			sprite.texture = TEX_BOSS_CANCER if eh_n2 else TEX_BOSS
 		sprite.scale = Vector2(1.75, 1.75)
 
 
@@ -50,9 +54,10 @@ func _soltar_projetil(dir: Vector2, vel: float):
 	p.set_script(TiroBoss)
 
 	var s = Sprite2D.new()
-	s.texture = TEX_TIRO
+	var eh_n2 := get_tree().current_scene != null and get_tree().current_scene.scene_file_path.contains("level_2")
+	s.texture = TEX_TIRO_CANCER if eh_n2 else TEX_TIRO
 	s.scale = Vector2(1.45, 1.45)
-	s.modulate = Color(0.85, 0.35, 1.0)
+	s.modulate = Color(1.0, 0.55, 0.35) if eh_n2 else Color(0.85, 0.35, 1.0)
 	p.add_child(s)
 
 	var col = CollisionShape2D.new()

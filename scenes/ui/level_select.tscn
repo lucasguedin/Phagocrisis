@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://c6n3v8p1q4lam"]
+
+[ext_resource type="Script" path="res://src/ui/level_select.gd" id="1_lvlsel"]
+[ext_resource type="Texture2D" uid="uid://cinwgtelpr5he" path="res://sprites/fundo01.png" id="2_fundo"]
+[ext_resource type="FontFile" uid="uid://crih6jroifcky" path="res://fonts/MetalMania-Regular.ttf" id="3_font"]
+[ext_resource type="Texture2D" uid="uid://bp4adqliyrfvc" path="res://sprites/logo_utfpr.png" id="4_logo"]
+[ext_resource type="AudioStream" uid="uid://dfl0stpfpf13o" path="res://audio/bgm/fundomenu.mp3" id="5_bgm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
+
+[node name="LevelSelect" type="Control" unique_id=1493028475]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lvlsel")
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=1839402156]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_fundo")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=948271635]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=738291048]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1583920471]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8901961, 0.85490197, 0.7882353, 1)
+theme_override_colors/font_outline_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 84
+text = "SELECIONAR NIVEL"
+horizontal_alignment = 1
+
+[node name="GridNiveis" type="GridContainer" parent="CenterContainer/VBoxContainer" unique_id=1209483716]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 5
+
+[node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=649283715]
+custom_minimum_size = Vector2(260, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "Voltar"
+
+[node name="LogoUTFPR" type="TextureRect" parent="." unique_id=455891844]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -180.0
+offset_top = 36.0
+offset_right = -31.0
+offset_bottom = 137.0
+grow_horizontal = 0
+texture = ExtResource("4_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MusicaFundo" type="AudioStreamPlayer" parent="." unique_id=1777900615]
+stream = ExtResource("5_bgm")
+autoplay = true
+parameters/looping = true

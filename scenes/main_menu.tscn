@@ -63,7 +63,7 @@ theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_g65wl")
 text = "Jogar"
 script = ExtResource("1_ekxnf")
-game_scene_path = "res://scenes/sala_1.tscn"
+game_scene_path = "res://scenes/level_1/sala_1.tscn"
 
 [node name="ContinueButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=905866582]
 unique_name_in_owner = true
@@ -73,6 +73,15 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_g65wl")
 text = "Continuar"
+
+[node name="LevelsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1428593017]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_g65wl")
+text = "Níveis"
 
 [node name="OptionsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1291138946]
 unique_name_in_owner = true

@@ -2,7 +2,9 @@ extends "res://src/enemy/Enemy1.gd"
 
 const BalaInimiga = preload("res://src/EnemyProjectile.gd")
 const TEX_RANGED = preload("res://sprites/virus_ranged.png")
+const TEX_CANCER_RANGED = preload("res://sprites/cancer_ranged.png")
 const TEX_GOTA = preload("res://sprites/virus_shot.png")
+const TEX_GOTA_CANCER = preload("res://sprites/cancer_shot.png")
 
 @export var cadencia: float = 1.85
 @export var dist_max_tiro: float = 460.0
@@ -17,7 +19,9 @@ func _ready() -> void:
 	stop_distance = 175.0
 	super._ready()
 	if sprite != null:
-		sprite.texture = TEX_RANGED
+		if sprite.texture == null:
+			var eh_n2 := get_tree().current_scene != null and get_tree().current_scene.scene_file_path.contains("level_2")
+			sprite.texture = TEX_CANCER_RANGED if eh_n2 else TEX_RANGED
 		sprite.scale = Vector2(1.5, 1.5)
 	relogio_tiro = _random.randf_range(0.7, cadencia)
 
@@ -35,7 +39,8 @@ func _process(delta: float) -> void:
 		b.set_script(BalaInimiga)
 
 		var img = Sprite2D.new()
-		img.texture = TEX_GOTA
+		var eh_n2 := get_tree().current_scene.scene_file_path.contains("level_2")
+		img.texture = TEX_GOTA_CANCER if eh_n2 else TEX_GOTA
 		img.scale = Vector2(1.2, 1.2)
 		b.add_child(img)
 

@@ -7,9 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://bxpu83qo5c2fj" path="res://scenes/main_menu.tscn" id="5_rmpxx"]
 [ext_resource type="Texture2D" uid="uid://dts0u5akkoorx" path="res://sprites/prota.png" id="6_a7uya"]
 [ext_resource type="Texture2D" uid="uid://c8hs8bbyj3krh" path="res://sprites/cann.png" id="7_x5ylx"]
-[ext_resource type="Texture2D" uid="uid://u0orlpq6mdec" path="res://sprites/spawner_ranged.png" id="8_83vxe"]
+[ext_resource type="Texture2D" path="res://sprites/spawner_cancer_ranged.png" id="8_83vxe"]
 [ext_resource type="Script" uid="uid://rvj6fqe6e6jl" path="res://src/PortalSpawner.gd" id="9_81p6w"]
-[ext_resource type="Texture2D" uid="uid://c3t17402md8e" path="res://sprites/virus_ranged.png" id="10_7gtds"]
+[ext_resource type="Texture2D" path="res://sprites/cancer_ranged.png" id="10_7gtds"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_snm3m"]
 texture = ExtResource("1_2g38c")
@@ -77,7 +77,9 @@ texture = ExtResource("3_c8m72")
 position = Vector2(123, 595)
 script = ExtResource("4_vp62t")
 pause_menu_scene = ExtResource("5_rmpxx")
-proxima_sala = "res://scenes/sala_2.tscn"
+numero_nivel = 2
+numero_sala = 3
+proxima_sala = "res://scenes/level_2/sala_4.tscn"
 
 [node name="Player" type="Sprite2D" parent="Player" unique_id=685005020]
 scale = Vector2(1.6, 1.6)
