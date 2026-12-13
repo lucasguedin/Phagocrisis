@@ -1,10 +1,58 @@
-[gd_scene format=3 uid="uid://c6n3v8p1q4lam"]
+[gd_scene format=3 uid="uid://c6n3v8p1q4k9m"]
 
 [ext_resource type="Script" path="res://src/ui/level_select.gd" id="1_lvlsel"]
 [ext_resource type="Texture2D" uid="uid://cinwgtelpr5he" path="res://sprites/fundo01.png" id="2_fundo"]
 [ext_resource type="FontFile" uid="uid://crih6jroifcky" path="res://fonts/MetalMania-Regular.ttf" id="3_font"]
 [ext_resource type="Texture2D" uid="uid://bp4adqliyrfvc" path="res://sprites/logo_utfpr.png" id="4_logo"]
 [ext_resource type="AudioStream" uid="uid://dfl0stpfpf13o" path="res://audio/bgm/fundomenu.mp3" id="5_bgm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q2m8k"]
+bg_color = Color(0.227, 0.039, 0.039, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.89, 0.855, 0.788, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w7x4p"]
+bg_color = Color(0.36, 0.07, 0.07, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.89, 0.855, 0.788, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r9v2n"]
+bg_color = Color(0.38, 0.08, 0.08, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.95, 0.85, 0.45, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k5t1d"]
+bg_color = Color(0.12, 0.12, 0.14, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.4, 0.45, 0.6)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
 bg_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
@@ -58,12 +106,73 @@ theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 20
 columns = 5
 
+[node name="Nivel1" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=1648291031]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_q2m8k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_w7x4p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w7x4p")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_k5t1d")
+theme_override_styles/focus = SubResource("StyleBoxFlat_r9v2n")
+text = "1
+JOGAR"
+
+[node name="Nivel2" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=1648291032]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_q2m8k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_w7x4p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w7x4p")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_k5t1d")
+theme_override_styles/focus = SubResource("StyleBoxFlat_r9v2n")
+text = "2
+BLOQUEADO"
+
+[node name="Nivel3" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=1648291033]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_q2m8k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_w7x4p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w7x4p")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_k5t1d")
+theme_override_styles/focus = SubResource("StyleBoxFlat_r9v2n")
+text = "3
+EM BREVE"
+
+[node name="Nivel4" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=1648291034]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_q2m8k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_w7x4p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w7x4p")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_k5t1d")
+theme_override_styles/focus = SubResource("StyleBoxFlat_r9v2n")
+text = "4
+EM BREVE"
+
+[node name="Nivel5" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=1648291035]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_q2m8k")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_w7x4p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w7x4p")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_k5t1d")
+theme_override_styles/focus = SubResource("StyleBoxFlat_r9v2n")
+text = "5
+EM BREVE"
+
 [node name="BackButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=649283715]
 custom_minimum_size = Vector2(260, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_r9v2n")
 text = "Voltar"
 
 [node name="LogoUTFPR" type="TextureRect" parent="." unique_id=455891844]

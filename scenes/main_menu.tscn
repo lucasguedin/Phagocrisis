@@ -12,6 +12,14 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g65wl"]
 bg_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_foco1"]
+bg_color = Color(0.38, 0.08, 0.08, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.85, 0.45, 1)
+
 [node name="MainMenu" type="Control" unique_id=330832889]
 layout_mode = 3
 anchors_preset = 15
@@ -61,6 +69,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_g65wl")
+theme_override_styles/focus = SubResource("StyleBoxFlat_foco1")
 text = "Jogar"
 script = ExtResource("1_ekxnf")
 game_scene_path = "res://scenes/level_1/sala_1.tscn"
@@ -72,6 +81,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_g65wl")
+theme_override_styles/focus = SubResource("StyleBoxFlat_foco1")
 text = "Continuar"
 
 [node name="LevelsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1428593017]
@@ -81,6 +91,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_g65wl")
+theme_override_styles/focus = SubResource("StyleBoxFlat_foco1")
 text = "Níveis"
 
 [node name="OptionsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1291138946]
@@ -90,6 +101,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_g65wl")
+theme_override_styles/focus = SubResource("StyleBoxFlat_foco1")
 text = "Opções"
 script = ExtResource("5_tbmy8")
 
@@ -100,6 +112,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_g65wl")
+theme_override_styles/focus = SubResource("StyleBoxFlat_foco1")
 text = "Sair"
 script = ExtResource("3_wu84c")
 

@@ -82,9 +82,7 @@ func _ready() -> void:
 		GameState.resetar_run()
 
 	GameState.desbloquear_nivel(numero_nivel)
-	GameState.set_match_state(GameState.MatchState.IN_GAME)
 	GameState.player_level = numero_nivel
-	GameState.current_level = numero_nivel
 	GameState.sala_atual = numero_sala
 	vida_max = GameState.vida_max_player
 	vida_atual = GameState.vida_atual_player
@@ -211,7 +209,6 @@ func abrir_menu_pausa() -> void:
 	menu.process_mode = Node.PROCESS_MODE_ALWAYS
 	camada.add_child(menu)
 	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	GameState.set_match_state(GameState.MatchState.PAUSED)
 	get_tree().paused = true
 
 
@@ -328,7 +325,6 @@ func _abrir_bau():
 	GameState.vida_atual_player = vida_atual
 	GameState.atp_player = atp_atual
 	GameState.dano_arma_player = dano_arma
-	GameState.unlock_adaptation(&"lipid_membrane")
 	GameState.somar_pontos(400)
 	GameState.checar_sala_limpa(get_tree())
 	_atualizar_hud()
@@ -414,7 +410,6 @@ func take_damage(qtd: int = 1, de_onde: Vector2 = Vector2.ZERO):
 
 	if vida_atual <= 0:
 		morto = true
-		GameState.set_match_state(GameState.MatchState.GAME_OVER)
 		sprite.modulate = Color(0.5, 0.1, 0.1, 0.8)
 		txt_aviso_centro.text = "GAME OVER\nAperte [R] ou toque abaixo para tentar de novo"
 		txt_aviso_centro.modulate = Color(1.0, 0.25, 0.25)
@@ -441,7 +436,6 @@ func destravar_porta():
 	porta_aberta = true
 
 	if not proxima_sala.is_empty():
-		GameState.set_match_state(GameState.MatchState.LEVEL_CLEAR)
 		if porta_norte != null:
 			porta_norte.visible = true
 			porta_norte.texture = TEX_PORTA_ABERTA
@@ -464,7 +458,6 @@ func destravar_porta():
 		txt_aviso_centro.modulate = Color(0.35, 1.0, 0.45)
 		txt_aviso_centro.visible = true
 	else:
-		GameState.set_match_state(GameState.MatchState.VICTORY)
 		if numero_nivel == 2:
 			txt_aviso_centro.text = "CÉLULAS MÃES SENTINELAS NEOPLÁSICAS DERROTADAS! NIVEL 2 CONCLUIDO!\nAperte [R] ou toque abaixo para jogar novamente"
 		else:
@@ -485,8 +478,6 @@ func _atualizar_hud():
 		txt_objetivo.text = "TESOURO: %d" % GameState.bau_vivo
 	else:
 		txt_objetivo.text = "PORTAIS: %d   INIMIGOS: %d" % [GameState.portais_vivos, GameState.bichos_vivos]
-	GameState.player_health_changed.emit(float(vida_atual), float(vida_max))
-	GameState.player_atp_changed.emit(atp_atual, atp_max)
 
 func _draw() -> void:
 	var l := 34.0
