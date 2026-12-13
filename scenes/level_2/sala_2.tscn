@@ -9,8 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://c8hs8bbyj3krh" path="res://sprites/cann.png" id="7_24ije"]
 [ext_resource type="Script" uid="uid://bjkvug1xv78j0" path="res://src/enemy/Enemy2.gd" id="10_mhvdm"]
 [ext_resource type="Script" uid="uid://b082rvowleyqg" path="res://src/enemy/Enemy1.gd" id="10_nu780"]
-[ext_resource type="Texture2D" path="res://sprites/cancer_ranged.png" id="11_45ey4"]
-[ext_resource type="Texture2D" path="res://sprites/cancer_melee.png" id="11_pnc2n"]
+[ext_resource type="Texture2D" uid="uid://cs3ave548us1d" path="res://sprites/cancer_ranged.png" id="11_45ey4"]
+[ext_resource type="Texture2D" uid="uid://cj3g7xhaj5e2a" path="res://sprites/cancer_melee.png" id="11_pnc2n"]
+[ext_resource type="AudioStream" uid="uid://c3skayqgi0at1" path="res://audio/bgm/gamebgmusic.mp3" id="12_45ey4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_snm3m"]
 texture = ExtResource("1_mhvdm")
@@ -533,3 +534,8 @@ grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 0
 text = "JOGAR NOVAMENTE"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=969650698]
+stream = ExtResource("12_45ey4")
+autoplay = true
+parameters/looping = true

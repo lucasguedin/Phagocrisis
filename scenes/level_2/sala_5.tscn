@@ -7,11 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://dts0u5akkoorx" path="res://sprites/prota.png" id="6_knf52"]
 [ext_resource type="Script" uid="uid://dbecwci1vewox" path="res://src/enemy/Enemy3.gd" id="7_cpepa"]
 [ext_resource type="Texture2D" uid="uid://c8hs8bbyj3krh" path="res://sprites/cann.png" id="7_y42sk"]
-[ext_resource type="Texture2D" path="res://sprites/boss_cancer.png" id="8_nn478"]
+[ext_resource type="Texture2D" uid="uid://dh07v55gk0d8r" path="res://sprites/boss_cancer.png" id="8_nn478"]
 [ext_resource type="Script" uid="uid://b082rvowleyqg" path="res://src/enemy/Enemy1.gd" id="12_k3jrq"]
-[ext_resource type="Texture2D" path="res://sprites/cancer_melee.png" id="13_uwey2"]
+[ext_resource type="AudioStream" uid="uid://dxqa0pjeekgxn" path="res://audio/bgm/bossmusic.mp3" id="13_nn478"]
+[ext_resource type="Texture2D" uid="uid://cj3g7xhaj5e2a" path="res://sprites/cancer_melee.png" id="13_uwey2"]
 [ext_resource type="Script" uid="uid://bjkvug1xv78j0" path="res://src/enemy/Enemy2.gd" id="14_s3tgf"]
-[ext_resource type="Texture2D" path="res://sprites/cancer_ranged.png" id="15_evxd0"]
+[ext_resource type="Texture2D" uid="uid://cs3ave548us1d" path="res://sprites/cancer_ranged.png" id="15_evxd0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_snm3m"]
 texture = ExtResource("1_x7rkg")
@@ -85,7 +86,6 @@ script = ExtResource("4_t8ce4")
 pause_menu_scene = ExtResource("5_15b8r")
 numero_nivel = 2
 numero_sala = 5
-proxima_sala = ""
 
 [node name="Player" type="Sprite2D" parent="Player" unique_id=685005020]
 scale = Vector2(1.6, 1.6)
@@ -495,3 +495,8 @@ grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 0
 text = "JOGAR NOVAMENTE"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=519906465]
+stream = ExtResource("13_nn478")
+autoplay = true
+parameters/looping = true

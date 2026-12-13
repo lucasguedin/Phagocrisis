@@ -58,6 +58,12 @@ bg_color = Color(0.88, 0.18, 0.22, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k8w3n"]
 bg_color = Color(0.15, 0.58, 0.92, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_5ko2o"]
+font_size = 18
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 2
+
 [node name="Cena2D" type="Node2D" unique_id=236744926]
 
 [node name="fundo" type="TileMapLayer" parent="." unique_id=312799379]
@@ -294,18 +300,6 @@ offset_right = 260.0
 offset_bottom = 176.0
 text = "PORTAIS: 4   INIMIGOS: 4"
 
-[node name="TxtDica" type="Label" parent="HUD" unique_id=847291038]
-modulate = Color(0.9, 0.9, 0.9, 0.85)
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -32.0
-offset_right = 900.0
-offset_bottom = -8.0
-grow_vertical = 0
-text = "[WASD] Mover | [Clique/Espaco] 3 Tiros | [E/RMB] Dash | [P] Pausa | [R] Reiniciar"
-
 [node name="TxtAviso" type="Label" parent="HUD" unique_id=1748293012]
 visible = false
 modulate = Color(0.35, 0.95, 1, 1)
@@ -365,6 +359,25 @@ grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 0
 text = "JOGAR NOVAMENTE"
+
+[node name="TxtDica" type="Label" parent="HUD" unique_id=1956585707]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -442.0
+offset_top = -32.0
+offset_right = 442.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 6
+text = "[WASD] Mover | [Clique/Espaco] 3 Tiros | [E/RMB] Dash | [P] Pausa | [R] Reiniciar"
+label_settings = SubResource("LabelSettings_5ko2o")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=848177370]
 stream = ExtResource("15_ykt2j")

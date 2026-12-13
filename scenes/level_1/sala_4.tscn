@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://b4y6t2m9v7q3r"]
+[gd_scene format=4 uid="uid://b4y6t2nav7q3r"]
 
 [ext_resource type="Script" uid="uid://dosvvbh2d1rfg" path="res://src/Player.gd" id="1_3qlfd"]
 [ext_resource type="PackedScene" uid="uid://bxpu83qo5c2fj" path="res://scenes/main_menu.tscn" id="2_lvmly"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c8hs8bbyj3krh" path="res://sprites/cann.png" id="5_k9m2w"]
 [ext_resource type="Texture2D" uid="uid://diskqws5f7mf" path="res://sprites/door_closed.png" id="6_p4x7n"]
 [ext_resource type="Texture2D" uid="uid://cyh6osht86j4g" path="res://sprites/chest_treasure.png" id="7_c8k2p"]
+[ext_resource type="AudioStream" uid="uid://2xaa8yt2f00k" path="res://audio/bgm/tesourosala.mp3" id="9_yo2j6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_snm3m"]
 texture = ExtResource("3_snm3m")
@@ -48,6 +49,12 @@ bg_color = Color(0.88, 0.18, 0.22, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k8w3n"]
 bg_color = Color(0.15, 0.58, 0.92, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_p3p4o"]
+font_size = 18
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 2
+
 [node name="Cena2D" type="Node2D" unique_id=236744926]
 
 [node name="fundo" type="TileMapLayer" parent="." unique_id=312799379]
@@ -86,7 +93,7 @@ position = Vector2(18, 2)
 scale = Vector2(0.85, 0.85)
 texture = ExtResource("5_k9m2w")
 
-[node name="TreasureChest" type="Sprite2D" parent="." groups=["treasure"] unique_id=1639284750]
+[node name="TreasureChest" type="Sprite2D" parent="." unique_id=1639284750 groups=["treasure"]]
 position = Vector2(640, 350)
 scale = Vector2(1.9, 1.9)
 texture = ExtResource("7_c8k2p")
@@ -227,18 +234,6 @@ offset_right = 260.0
 offset_bottom = 176.0
 text = "TESOURO: 1"
 
-[node name="TxtDica" type="Label" parent="HUD" unique_id=847291038]
-modulate = Color(0.9, 0.9, 0.9, 0.85)
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -32.0
-offset_right = 900.0
-offset_bottom = -8.0
-grow_vertical = 0
-text = "[WASD] Mover | [Clique/Espaco] 3 Tiros | [E/RMB] Dash | [P] Pausa | [R] Reiniciar"
-
 [node name="TxtAviso" type="Label" parent="HUD" unique_id=1748293012]
 modulate = Color(0.35, 0.95, 1, 1)
 anchors_preset = 8
@@ -253,7 +248,8 @@ offset_bottom = 55.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 28
-text = "SALA DO TESOURO!\nPegue o bau no centro para liberar a porta!"
+text = "SALA DO TESOURO!
+Pegue o bau no centro para liberar a porta!"
 horizontal_alignment = 1
 
 [node name="BtnPausa" type="Button" parent="HUD" unique_id=1592837461]
@@ -298,3 +294,27 @@ grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 0
 text = "JOGAR NOVAMENTE"
+
+[node name="TxtDica" type="Label" parent="HUD" unique_id=33343186]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -442.0
+offset_top = -32.0
+offset_right = 442.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 6
+text = "[WASD] Mover | [Clique/Espaco] 3 Tiros | [E/RMB] Dash | [P] Pausa | [R] Reiniciar"
+label_settings = SubResource("LabelSettings_p3p4o")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1540695729]
+stream = ExtResource("9_yo2j6")
+autoplay = true
+parameters/looping = true

@@ -1,0 +1,56 @@
+Como você já está dentro da pasta `src`, os caminhos relativos a partir daí ficam como `Player.gd`, `menu/play_button.gd` etc. (se quiser com `src/` na frente, basta ajustar o prefixo como mostro abaixo). Os comandos ignoram os arquivos `.uid`.
+
+### 1. Git Bash (MINGW64)
+
+Cole direto no terminal (ou salve em um `.sh` e rode):
+
+```bash
+find . -type f -name "*.gd" | sort | while IFS= read -r file; do
+  clean="${file#./}"
+  echo "===========src/${clean}================"
+  cat "$file"
+  echo ""
+done
+
+```
+
+* **Para já copiar direto para a área de transferência do Windows no Git Bash:**
+```bash
+{ find . -type f -name "*.gd" | sort | while IFS= read -r file; do
+  clean="${file#./}"
+  echo "===========src/${clean}================"
+  cat "$file"
+  echo ""
+done; } | clip
+
+```
+
+
+* **Verificação:** o terminal exibirá o cabeçalho `===========src/...================` seguido do conteúdo de cada `.gd` em ordem alfabética, sem `.uid`.
+
+---
+
+### 2. CMD (Prompt de Comando do Windows)
+
+Assumindo que você esteja na pasta `src` do projeto (ajuste o caminho se estiver em outra pasta):
+
+```cmd
+for /r %F in (*.gd) do @echo ===========%~nxF================ & type "%F" & echo.
+
+```
+
+Se quiser o **caminho relativo a partir de `src**` (ex.: `menu\play_button.gd` ou com `src\`), use este bloco no CMD (pode colar direto):
+
+```cmd
+powershell -NoProfile -Command "$base = (Get-Location).Path; Get-ChildItem -Recurse -Filter '*.gd' | Sort-Object FullName | ForEach-Object { $rel = $_.FullName.Substring($base.Length).TrimStart('\') -replace '\\','/'; '===========src/' + $rel + '================'; Get-Content -Raw $_.FullName; '' }"
+
+```
+
+* **Para já jogar direto no clipboard no CMD:**
+```cmd
+powershell -NoProfile -Command "$base = (Get-Location).Path; Get-ChildItem -Recurse -Filter '*.gd' | Sort-Object FullName | ForEach-Object { $rel = $_.FullName.Substring($base.Length).TrimStart('\') -replace '\\','/'; '===========src/' + $rel + '================'; Get-Content -Raw $_.FullName; '' }" | clip
+
+```
+
+
+* **Verificação:** após rodar, cole (`Ctrl + V`) em um editor de texto ou chat para confirmar que todos os `.gd` apareceram com seus respectivos cabeçalhos e sem arquivos `.uid`.

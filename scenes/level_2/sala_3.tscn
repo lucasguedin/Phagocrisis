@@ -7,9 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://bxpu83qo5c2fj" path="res://scenes/main_menu.tscn" id="5_rmpxx"]
 [ext_resource type="Texture2D" uid="uid://dts0u5akkoorx" path="res://sprites/prota.png" id="6_a7uya"]
 [ext_resource type="Texture2D" uid="uid://c8hs8bbyj3krh" path="res://sprites/cann.png" id="7_x5ylx"]
-[ext_resource type="Texture2D" path="res://sprites/spawner_cancer_ranged.png" id="8_83vxe"]
+[ext_resource type="Texture2D" uid="uid://c7d6fhffgx4tl" path="res://sprites/spawner_cancer_ranged.png" id="8_83vxe"]
 [ext_resource type="Script" uid="uid://rvj6fqe6e6jl" path="res://src/PortalSpawner.gd" id="9_81p6w"]
-[ext_resource type="Texture2D" path="res://sprites/cancer_ranged.png" id="10_7gtds"]
+[ext_resource type="Texture2D" uid="uid://cs3ave548us1d" path="res://sprites/cancer_ranged.png" id="10_7gtds"]
+[ext_resource type="AudioStream" uid="uid://c3skayqgi0at1" path="res://audio/bgm/gamebgmusic.mp3" id="11_2g38c"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_snm3m"]
 texture = ExtResource("1_2g38c")
@@ -358,3 +359,8 @@ grow_horizontal = 2
 grow_vertical = 2
 focus_mode = 0
 text = "JOGAR NOVAMENTE"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=905188406]
+stream = ExtResource("11_2g38c")
+autoplay = true
+parameters/looping = true

@@ -16,7 +16,7 @@
 [ext_resource type="Script" uid="uid://b082rvowleyqg" path="res://src/enemy/Enemy1.gd" id="13_x3b9q"]
 [ext_resource type="Script" uid="uid://bjkvug1xv78j0" path="res://src/enemy/Enemy2.gd" id="14_n6w1r"]
 [ext_resource type="Script" uid="uid://dbecwci1vewox" path="res://src/enemy/Enemy3.gd" id="15_z8p2m"]
-[ext_resource type="AudioStream" uid="uid://c3skayqgi0at1" path="res://audio/bgm/gamebgmusic.mp3" id="17_7nadt"]
+[ext_resource type="AudioStream" uid="uid://dxqa0pjeekgxn" path="res://audio/bgm/bossmusic.mp3" id="17_o00es"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_snm3m"]
 texture = ExtResource("3_snm3m")
@@ -62,6 +62,12 @@ bg_color = Color(0.88, 0.18, 0.22, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k8w3n"]
 bg_color = Color(0.15, 0.58, 0.92, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_o00es"]
+font_size = 18
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 2
 
 [node name="Cena2D" type="Node2D" unique_id=236744926]
 
@@ -289,18 +295,6 @@ offset_right = 260.0
 offset_bottom = 176.0
 text = "PORTAIS: 4   INIMIGOS: 3"
 
-[node name="TxtDica" type="Label" parent="HUD" unique_id=847291038]
-modulate = Color(0.9, 0.9, 0.9, 0.85)
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 16.0
-offset_top = -32.0
-offset_right = 900.0
-offset_bottom = -8.0
-grow_vertical = 0
-text = "[WASD] Mover | [Clique/Espaco] 3 Tiros | [E/RMB] Dash | [P] Pausa | [R] Reiniciar"
-
 [node name="TxtAviso" type="Label" parent="HUD" unique_id=1748293012]
 visible = false
 modulate = Color(0.35, 0.95, 1, 1)
@@ -361,7 +355,26 @@ grow_vertical = 2
 focus_mode = 0
 text = "JOGAR NOVAMENTE"
 
+[node name="TxtDica" type="Label" parent="HUD" unique_id=387152099]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -442.0
+offset_top = -32.0
+offset_right = 442.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_default_cursor_shape = 6
+text = "[WASD] Mover | [Clique/Espaco] 3 Tiros | [E/RMB] Dash | [P] Pausa | [R] Reiniciar"
+label_settings = SubResource("LabelSettings_o00es")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=218830655]
-stream = ExtResource("17_7nadt")
+stream = ExtResource("17_o00es")
 autoplay = true
 parameters/looping = true
