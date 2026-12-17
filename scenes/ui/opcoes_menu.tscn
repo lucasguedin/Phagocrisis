@@ -13,6 +13,14 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10pbu"]
 bg_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k9p3m"]
+bg_color = Color(0.38, 0.08, 0.08, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.85, 0.45, 1)
+
 [node name="OpcoesMenu" type="Control" unique_id=639262847]
 layout_mode = 3
 anchors_preset = 15
@@ -67,6 +75,7 @@ offset_left = 710.0
 offset_top = 480.0
 offset_right = 1127.0
 offset_bottom = 539.0
+step = 5.0
 script = ExtResource("6_iyy5s")
 
 [node name="VolumeLabel" type="Label" parent="." unique_id=1945681031]
@@ -145,6 +154,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_10pbu")
+theme_override_styles/focus = SubResource("StyleBoxFlat_k9p3m")
 text = "Jogar"
 script = ExtResource("7_iysex")
 game_scene_path = "res://scenes/level_1/sala_1.tscn"
@@ -156,6 +166,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_10pbu")
+theme_override_styles/focus = SubResource("StyleBoxFlat_k9p3m")
 text = "Continuar"
 
 [node name="OptionsButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1066803554]
@@ -166,6 +177,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_10pbu")
+theme_override_styles/focus = SubResource("StyleBoxFlat_k9p3m")
 text = "Opções"
 script = ExtResource("8_ey3xu")
 
@@ -176,5 +188,6 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = SubResource("StyleBoxFlat_10pbu")
+theme_override_styles/focus = SubResource("StyleBoxFlat_k9p3m")
 text = "Sair"
 script = ExtResource("4_db733")

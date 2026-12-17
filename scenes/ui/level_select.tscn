@@ -106,7 +106,7 @@ theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 20
 columns = 5
 
-[node name="Nivel1" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=1648291031]
+[node name="Nivel1" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=482910374]
 custom_minimum_size = Vector2(140, 140)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
@@ -118,7 +118,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_r9v2n")
 text = "1
 JOGAR"
 
-[node name="Nivel2" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=1648291032]
+[node name="Nivel2" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=1394820165]
 custom_minimum_size = Vector2(140, 140)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
@@ -130,7 +130,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_r9v2n")
 text = "2
 BLOQUEADO"
 
-[node name="Nivel3" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=1648291033]
+[node name="Nivel3" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=827364910]
 custom_minimum_size = Vector2(140, 140)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
@@ -142,7 +142,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_r9v2n")
 text = "3
 EM BREVE"
 
-[node name="Nivel4" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=1648291034]
+[node name="Nivel4" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=1958273641]
 custom_minimum_size = Vector2(140, 140)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
@@ -154,7 +154,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_r9v2n")
 text = "4
 EM BREVE"
 
-[node name="Nivel5" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=1648291035]
+[node name="Nivel5" type="Button" parent="CenterContainer/VBoxContainer/GridNiveis" unique_id=619284735]
 custom_minimum_size = Vector2(140, 140)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24

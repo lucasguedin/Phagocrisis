@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://d4m8k2p9r5x1q"]
+
+[ext_resource type="Script" path="res://src/ui/splash_screen.gd" id="1_splash"]
+[ext_resource type="Texture2D" uid="uid://bp4adqliyrfvc" path="res://sprites/logo_utfpr.png" id="2_utfpr"]
+
+[node name="SplashScreen" type="Control" unique_id=849203174]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_splash")
+
+[node name="FundoEscuro" type="ColorRect" parent="." unique_id=1920473812]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.04, 0.06, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=412983746]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer" unique_id=1305829471]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="LogoUTFPR" type="TextureRect" parent="CenterContainer/VBox" unique_id=673910482]
+custom_minimum_size = Vector2(360, 220)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("2_utfpr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TxtInstituicao" type="Label" parent="CenterContainer/VBox" unique_id=1594820317]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.88, 0.82, 1)
+theme_override_font_sizes/font_size = 24
+text = "UTFPR — Câmpus Campo Mourão
+OPT010 — Desenvolvimento de Jogos"
+horizontal_alignment = 1

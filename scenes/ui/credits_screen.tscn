@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://b7k4m9q2v5w8n"]
+
+[ext_resource type="Script" path="res://src/ui/credits_screen.gd" id="1_cred"]
+[ext_resource type="Texture2D" uid="uid://cinwgtelpr5he" path="res://sprites/fundo01.png" id="2_fundo"]
+[ext_resource type="FontFile" uid="uid://crih6jroifcky" path="res://fonts/MetalMania-Regular.ttf" id="3_font"]
+[ext_resource type="Texture2D" uid="uid://bp4adqliyrfvc" path="res://sprites/logo_utfpr.png" id="4_logo"]
+[ext_resource type="AudioStream" uid="uid://dfl0stpfpf13o" path="res://audio/bgm/fundomenu.mp3" id="5_bgm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_painel"]
+content_margin_left = 22.0
+content_margin_top = 18.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+bg_color = Color(0.11, 0.03, 0.04, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.89, 0.855, 0.788, 0.7)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_foco"]
+bg_color = Color(0.38, 0.08, 0.08, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.85, 0.45, 1)
+
+[node name="CreditsScreen" type="Control" unique_id=942810375]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cred")
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=1583029461]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_fundo")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Margem" type="MarginContainer" parent="." unique_id=394817265]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Margem" unique_id=1827461093]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Margem/VBoxContainer" unique_id=719384620]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8901961, 0.85490197, 0.7882353, 1)
+theme_override_colors/font_outline_color = Color(0.22745098, 0.039215688, 0.039215688, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 64
+text = "INFO & CRÉDITOS"
+horizontal_alignment = 1
+
+[node name="PainelTexto" type="PanelContainer" parent="Margem/VBoxContainer" unique_id=1264938501]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_painel")
+
+[node name="Scroll" type="ScrollContainer" parent="Margem/VBoxContainer/PainelTexto" unique_id=503918274]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="TextoInfo" type="Label" parent="Margem/VBoxContainer/PainelTexto/Scroll" unique_id=2019384756]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.92, 0.88, 1)
+theme_override_font_sizes/font_size = 18
+text = "COMO JOGAR
+
+• Objetivo:
+  Você controla um fagócito (célula de defesa). Em cada sala, destrua todos os spawners (ninhos) e elimine todos os inimigos para destravar a porta no topo e avançar.
+  Colete orbes para recuperar vida/ATP e abra o Baú do Tesouro para ganhar mais vida máxima e dobrar o dano dos seus tiros. Ao vencer um nível, ele fica desbloqueado no menu Níveis.
+
+• Controles — Teclado & Mouse:
+  - Mover: W, A, S, D ou Setas
+  - Mirar: Cursor do Mouse
+  - Atirar (rajada de 3 tiros): Botão Esquerdo ou Espaço
+  - Dash (Esquiva com ATP): E, Shift ou Botão Direito
+  - Pausar: P ou Esc  |  Reiniciar Nível: R
+
+• Controles — Controle (Gamepad):
+  - Mover: Analógico Esquerdo ou D-Pad
+  - Mirar (360°): Analógico Direito
+  - Atirar: RT / R2 ou RB / R1
+  - Dash: LT / L2, LB / L1, A / Cruz ou X / Quadrado
+  - Pausar: Start / Options  |  Menus: D-Pad / Stick + A (Confirmar) e B (Voltar)
+
+• Controles — Mobile (Touch):
+  - Metade esquerda: arrastar para mover
+  - Metade direita: tocar/arrastar para mirar e atirar
+  - Botões na tela para Dash e Pausa
+
+----------------------------------------------------------------
+
+CRÉDITOS — UTFPR CÂMPUS CAMPO MOURÃO (OPT010 — 2026)
+
+• Victor Angelo Souza Santos — Programador A
+  Jogador, mecânicas de combate e dash, controles (teclado/mouse, gamepad e touch), HUD, menus, seleção de níveis e exportação.
+
+• Lucas Silva Guedin — Programador B
+  Estrutura das fases, IA de inimigos/chefes, spawners, opções de áudio e publicação Web (Itch.io).
+
+• Lucas Antonio Marcão — Artista Técnico
+  Arte gráfica em Pixel Art, cenários/tilemaps e Level Design das salas.
+
+• Áudio e Fontes:
+  Música de menu e fontes tipográficas obtidas de repositórios de uso livre (Google Fonts / royalty-free)."
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Margem/VBoxContainer" unique_id=1184729305]
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme_override_styles/focus = SubResource("StyleBoxFlat_foco")
+text = "Voltar"
+
+[node name="LogoUTFPR" type="TextureRect" parent="." unique_id=649201837]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -124.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 98.0
+grow_horizontal = 0
+mouse_filter = 2
+texture = ExtResource("4_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MusicaFundo" type="AudioStreamPlayer" parent="." unique_id=1493827164]
+stream = ExtResource("5_bgm")
+autoplay = true
+parameters/looping = true

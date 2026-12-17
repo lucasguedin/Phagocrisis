@@ -4,6 +4,7 @@ extends Control
 @onready var play_button: Button = $CenterContainer/VBoxContainer/PlayButton
 @onready var levels_button: Button = get_node_or_null("CenterContainer/VBoxContainer/LevelsButton") as Button
 @onready var options_button: Button = get_node_or_null("CenterContainer/VBoxContainer/OptionsButton") as Button
+@onready var credits_button: Button = get_node_or_null("CenterContainer/VBoxContainer/CreditsButton") as Button
 @onready var exit_button: Button = get_node_or_null("CenterContainer/VBoxContainer/ExitButton") as Button
 @onready var title_label = get_node_or_null("CenterContainer/VBoxContainer/TitleLabel")
 @onready var vbox = get_node_or_null("CenterContainer/VBoxContainer")
@@ -20,6 +21,8 @@ func _ready() -> void:
 		play_button.text = "Reiniciar fase"
 		if levels_button != null:
 			levels_button.visible = false
+		if credits_button != null:
+			credits_button.visible = false
 	else:
 		continue_button.visible = GameState.has_saved_game
 		play_button.text = "Jogar"
@@ -27,6 +30,8 @@ func _ready() -> void:
 	continue_button.pressed.connect(_on_continue_pressed)
 	if levels_button != null:
 		levels_button.pressed.connect(_abrir_selecao_niveis)
+	if credits_button != null:
+		credits_button.pressed.connect(_abrir_creditos)
 
 	get_viewport().size_changed.connect(_ajustar_layout_menu)
 	_ajustar_layout_menu()
@@ -34,7 +39,7 @@ func _ready() -> void:
 
 func _ligar_foco():
 	var lista: Array[Control] = []
-	for item in [play_button, continue_button, levels_button, options_button, exit_button, check_touch, slider_vol]:
+	for item in [play_button, continue_button, levels_button, options_button, credits_button, exit_button, check_touch, slider_vol]:
 		if item != null and item.visible:
 			lista.append(item)
 
@@ -43,6 +48,14 @@ func _ligar_foco():
 		var c = lista[i]
 		c.focus_neighbor_top = c.get_path_to(lista[(i - 1 + total) % total])
 		c.focus_neighbor_bottom = c.get_path_to(lista[(i + 1) % total])
+
+	if check_touch != null:
+		play_button.focus_neighbor_right = play_button.get_path_to(check_touch)
+		if continue_button.visible:
+			continue_button.focus_neighbor_right = continue_button.get_path_to(check_touch)
+		if exit_button != null:
+			exit_button.focus_neighbor_right = exit_button.get_path_to(check_touch)
+		check_touch.focus_neighbor_left = check_touch.get_path_to(play_button)
 
 	if is_pause_menu and continue_button.visible:
 		continue_button.call_deferred("grab_focus")
@@ -79,6 +92,10 @@ func _ajustar_layout_menu():
 func _abrir_selecao_niveis():
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://scenes/ui/level_select.tscn")
+
+func _abrir_creditos():
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/ui/credits_screen.tscn")
 
 func _on_continue_pressed() -> void:
 	if is_pause_menu:
